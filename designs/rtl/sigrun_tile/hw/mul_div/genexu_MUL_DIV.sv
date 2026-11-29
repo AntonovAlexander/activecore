@@ -1,15 +1,15 @@
-`include "genexu_MUL_DIV.svh"
-
 module genexu_MUL_DIV (
 	input logic unsigned [0:0] clk_i
 	, input logic unsigned [0:0] rst_i
 	, output logic unsigned [0:0] stream_resp_bus_genfifo_req_o
-	, output resp_struct stream_resp_bus_genfifo_wdata_bo
+	, output genexu_MUL_DIV_genpkg::resp_struct stream_resp_bus_genfifo_wdata_bo
 	, input logic unsigned [0:0] stream_resp_bus_genfifo_ack_i
 	, input logic unsigned [0:0] stream_req_bus_genfifo_req_i
-	, input req_struct stream_req_bus_genfifo_rdata_bi
+	, input genexu_MUL_DIV_genpkg::req_struct stream_req_bus_genfifo_rdata_bi
 	, output logic unsigned [0:0] stream_req_bus_genfifo_ack_o
 );
+
+import genexu_MUL_DIV_genpkg::*;
 
 logic mult_req, div_req, mult_resp, div_resp;
 

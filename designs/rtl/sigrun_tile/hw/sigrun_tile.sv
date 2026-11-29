@@ -9,8 +9,6 @@
 
 `include "sigma_tile.svh"
 
-`include "agenda_cpu.svh"
-
 module sigrun_tile
 #(
     parameter corenum=0
@@ -35,6 +33,8 @@ module sigrun_tile
     , MemSplit32.Slave hif     // host interface
     , MemSplit32.Master xif    // expansion interface
 );
+
+import agenda_cpu_genpkg::*;
 
     localparam XIF_BITSEL  = 31;
     localparam SFR_BITSEL  = 20;
