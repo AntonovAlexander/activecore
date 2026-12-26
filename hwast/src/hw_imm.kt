@@ -28,7 +28,11 @@ open class hw_imm (val dimensions : hw_dim_static, var base_type : IMM_BASE_TYPE
     constructor(width: Int, imm_value : String) : this(hw_dim_static(width), imm_value)
 
     fun toInt() : Int {
-        return imm_value.toInt()
+        when (base_type) {
+            IMM_BASE_TYPE.DEC -> return imm_value.toInt(10)
+            IMM_BASE_TYPE.BIN -> return imm_value.toInt(2)
+            IMM_BASE_TYPE.HEX -> return imm_value.toInt(16)
+        }
     }
 }
 
