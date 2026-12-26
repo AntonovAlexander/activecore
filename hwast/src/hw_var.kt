@@ -66,7 +66,7 @@ open class hw_var(name : String, vartype : hw_type, defimm : hw_imm) : hw_struct
     }
 
     fun assign_subStructs(src: hw_var) {
-        default_astc.assign(this, src)
+        default_astc.assign_subStructs(this, src)
     }
 
     operator fun not(): hw_var {
