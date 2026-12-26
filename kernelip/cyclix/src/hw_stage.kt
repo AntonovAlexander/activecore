@@ -348,6 +348,13 @@ open class hw_stage(cyclix_gen : cyclix.Generic,
     }
 
     fun accum(tgt : hw_var, src : hw_param) {
+        if (tgt !is hw_var_frac) {
+            ERROR("accum tgt " + tgt.name + " incorrect!")
+        } else if (tgt.depow_fractions.size < 1) {
+            ERROR("accum tgt " + tgt.name + " incorrect!")
+        } else if (tgt.depow_fractions[0] !is hw_frac_SubStruct) {
+            ERROR("accum tgt " + tgt.name + " incorrect!")
+        }
         cyclix_gen.assign(tgt, src)
         cyclix_gen.begif(ctrl_active)
         run {

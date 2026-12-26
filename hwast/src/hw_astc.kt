@@ -371,8 +371,8 @@ open class hw_astc() : ArrayList<hw_exec>() {
 
             var gendim = hw_dim_static()
             if ((params[1] is hw_imm) && (params[2] is hw_imm)) {
-                var msb = params[1].token_printable.toInt()
-                var lsb = params[2].token_printable.toInt()
+                var msb = (params[1] as hw_imm).toInt()
+                var lsb = (params[2] as hw_imm).toInt()
                 gendim.add(hw_dim_range_static(msb, lsb))
             } else {
                 gendim = params[0].GetDimensions()

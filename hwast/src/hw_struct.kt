@@ -58,7 +58,7 @@ class hw_struct(var name: String) : ArrayList<hw_structvar>() {
 
     fun add(name: String, vartype : hw_type, defimm: hw_imm) {
         if (FROZEN_FLAG) {
-            ERROR("Attempting to change structure that was already used")
+            ERROR("Attempting to change structure " + this.name + " that was already used")
         } else {
             add(hw_structvar(name, vartype, defimm))
         }
@@ -66,7 +66,7 @@ class hw_struct(var name: String) : ArrayList<hw_structvar>() {
 
     fun add(name: String, vartype : hw_type, defval : String) {
         if (FROZEN_FLAG) {
-            ERROR("Attempting to change structure that was already used")
+            ERROR("Attempting to change structure " + this.name + " that was already used")
         } else {
             add(hw_structvar(name, vartype, defval))
         }
@@ -74,7 +74,7 @@ class hw_struct(var name: String) : ArrayList<hw_structvar>() {
 
     fun add(name: String, VarType : DATA_TYPE, dimensions : hw_dim_static, defval : String) {
         if (FROZEN_FLAG) {
-            ERROR("Attempting to change structure that was already used")
+            ERROR("Attempting to change structure " + this.name + " that was already used")
         } else {
             add(hw_structvar(name, VarType, dimensions, defval))
         }
@@ -82,7 +82,7 @@ class hw_struct(var name: String) : ArrayList<hw_structvar>() {
 
     fun add(name: String, VarType : DATA_TYPE, msb: Int, lsb: Int, defval : String) {
         if (FROZEN_FLAG) {
-            ERROR("Attempting to change structure that was already used")
+            ERROR("Attempting to change structure " + this.name + " that was already used")
         } else {
             add(hw_structvar(name, VarType, msb, lsb, defval))
         }
@@ -90,7 +90,7 @@ class hw_struct(var name: String) : ArrayList<hw_structvar>() {
 
     fun add(name: String, VarType : DATA_TYPE, defval : String) {
         if (FROZEN_FLAG) {
-            ERROR("Attempting to change structure that was already used")
+            ERROR("Attempting to change structure " + this.name + " that was already used")
         } else {
             add(hw_structvar(name, VarType, defval))
         }
@@ -98,7 +98,7 @@ class hw_struct(var name: String) : ArrayList<hw_structvar>() {
 
     fun add(name: String, src_struct : hw_struct) {
         if (FROZEN_FLAG) {
-            ERROR("Attempting to change structure that was already used")
+            ERROR("Attempting to change structure " + this.name + " that was already used")
         } else {
             add(hw_structvar(name, src_struct))
         }
@@ -106,7 +106,7 @@ class hw_struct(var name: String) : ArrayList<hw_structvar>() {
 
     fun addu(name: String, dimensions : hw_dim_static, defval : String) {
         if (FROZEN_FLAG) {
-            ERROR("Attempting to change structure that was already used")
+            ERROR("Attempting to change structure " + this.name + " that was already used")
         } else {
             add(hw_structvar(name, hw_type(DATA_TYPE.BV_UNSIGNED, dimensions), defval))
         }
@@ -114,7 +114,7 @@ class hw_struct(var name: String) : ArrayList<hw_structvar>() {
 
     fun addu(name: String, msb: Int, lsb: Int, defval : String) {
         if (FROZEN_FLAG) {
-            ERROR("Attempting to change structure that was already used")
+            ERROR("Attempting to change structure " + this.name + " that was already used")
         } else {
             add(hw_structvar(name, DATA_TYPE.BV_UNSIGNED, msb, lsb, defval))
         }
@@ -122,7 +122,7 @@ class hw_struct(var name: String) : ArrayList<hw_structvar>() {
 
     fun addu(name: String, defval : String) {
         if (FROZEN_FLAG) {
-            ERROR("Attempting to change structure that was already used")
+            ERROR("Attempting to change structure " + this.name + " that was already used")
         } else {
             add(hw_structvar(name, DATA_TYPE.BV_UNSIGNED, defval))
         }
@@ -130,7 +130,7 @@ class hw_struct(var name: String) : ArrayList<hw_structvar>() {
 
     fun adds(name: String, dimensions : hw_dim_static, defval : String) {
         if (FROZEN_FLAG) {
-            ERROR("Attempting to change structure that was already used")
+            ERROR("Attempting to change structure " + this.name + " that was already used")
         } else {
             add(hw_structvar(name, DATA_TYPE.BV_SIGNED, dimensions, defval))
         }
@@ -138,7 +138,7 @@ class hw_struct(var name: String) : ArrayList<hw_structvar>() {
 
     fun adds(name: String, msb: Int, lsb: Int, defval : String) {
         if (FROZEN_FLAG) {
-            ERROR("Attempting to change structure that was already used")
+            ERROR("Attempting to change structure " + this.name + " that was already used")
         } else {
             add(hw_structvar(name, DATA_TYPE.BV_SIGNED, msb, lsb, defval))
         }
@@ -146,7 +146,7 @@ class hw_struct(var name: String) : ArrayList<hw_structvar>() {
 
     fun adds(name: String, defval : String) {
         if (FROZEN_FLAG) {
-            ERROR("Attempting to change structure that was already used")
+            ERROR("Attempting to change structure " + this.name + " that was already used")
         } else {
             add(hw_structvar(name, DATA_TYPE.BV_SIGNED, defval))
         }
