@@ -391,7 +391,7 @@ class VivadoCppWriter(var cyclix_module : Generic) {
             if ((param as hw_imm).dimensions.size > 1) throw Exception("cyclix: param print error")
             when ((param as hw_imm).base_type) {
                 IMM_BASE_TYPE.DEC -> return("ap_uint<" + param.dimensions[0].GetWidth() + ">(" + param.imm_value + ")")
-                IMM_BASE_TYPE.BIN -> return(param.GetWidth().toString() + "'b" + param.imm_value)
+                IMM_BASE_TYPE.BIN -> return("0b" + param.imm_value)
                 IMM_BASE_TYPE.HEX -> return("0x" + param.imm_value)
                 else -> {
                     ERROR("Imm type undefined!")

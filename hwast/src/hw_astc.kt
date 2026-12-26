@@ -477,7 +477,7 @@ open class hw_astc() : ArrayList<hw_exec>() {
                         for (structvar in dst.vartype.src_struct) {
                             MSG("-- " + structvar.name)
                         }
-                        MSG("Structure of src: " + dst.name + ", struct name: " + src.vartype.src_struct.name)
+                        MSG("Structure of src: " + src.name + ", struct name: " + src.vartype.src_struct.name)
                         for (structvar in src.vartype.src_struct) {
                             MSG("-- " + structvar.name)
                         }
@@ -2332,7 +2332,7 @@ open class hw_astc_stdif() : hw_astc() {
     }
 
     private fun add_fifo_in(new_fifo_in: hw_fifo_in) {
-        if (FROZEN_FLAG) ERROR("Failed to add comb " + new_fifo_in.name + ": ASTC frozen")
+        if (FROZEN_FLAG) ERROR("Failed to add FIFO " + new_fifo_in.name + ": ASTC frozen")
 
         if (fifo_ifs.put(new_fifo_in.name, new_fifo_in) != null) {
             ERROR("FIFO addition problem!")
@@ -2383,7 +2383,7 @@ open class hw_astc_stdif() : hw_astc() {
     }
 
     fun add_fifo_out(new_fifo_out: hw_fifo_out) {
-        if (FROZEN_FLAG) ERROR("Failed to add comb " + new_fifo_out.name + ": ASTC frozen")
+        if (FROZEN_FLAG) ERROR("Failed to add FIFO " + new_fifo_out.name + ": ASTC frozen")
 
         if (fifo_ifs.put(new_fifo_out.name, new_fifo_out) != null) {
             ERROR("FIFO addition problem!")

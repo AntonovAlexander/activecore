@@ -142,7 +142,7 @@ open class Generic(name_in : String) : hw_astc_stdif() {
     }
 
     private fun add_global(new_global : hw_var) {
-        if (FROZEN_FLAG) ERROR("Failed to add comb " + new_global.name + ": ASTC frozen")
+        if (FROZEN_FLAG) ERROR("Failed to add global " + new_global.name + ": ASTC frozen")
 
         if (wrvars.containsKey(new_global.name)) ERROR("Naming conflict for global: " + new_global.name)
         if (rdvars.containsKey(new_global.name)) ERROR("Naming conflict for global: " + new_global.name)
