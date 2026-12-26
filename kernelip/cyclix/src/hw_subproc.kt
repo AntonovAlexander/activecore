@@ -80,7 +80,7 @@ class hw_subproc(var inst_name : String, var src_module: Generic, var parent_mod
     }
 
     fun connectPortGen(port_name : String) : hw_var {
-        var part_var = parent_module.local(parent_module.GetGenName(port_name), getPortByName(port_name).vartype, getPortByName(port_name).defval)
+        var part_var = parent_module.local(parent_module.GetGenName(port_name), getPortByName(port_name).vartype, getPortByName(port_name).defimm.imm_value)
         connectPort(port_name, part_var)
         return part_var
     }
