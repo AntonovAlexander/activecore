@@ -36,7 +36,17 @@ open class hw_structvar(var name: String, vartype : hw_type, var defimm : hw_imm
 
 // container for structs
 class hw_struct(var name: String) : ArrayList<hw_structvar>() {
-    
+
+    private var FROZEN_FLAG = false
+
+    fun getFrozen() : Boolean {
+        return FROZEN_FLAG
+    }
+
+    fun freeze() {
+        FROZEN_FLAG = true
+    }
+
     var IsInInterface = false
 
     fun MarkStructInterface() {
@@ -49,50 +59,98 @@ class hw_struct(var name: String) : ArrayList<hw_structvar>() {
     }
 
     fun add(name: String, vartype : hw_type, defimm: hw_imm) {
-        add(hw_structvar(name, vartype, defimm))
+        if (FROZEN_FLAG) {
+            ERROR("Attempting to change dimension that was already used")
+        } else {
+            add(hw_structvar(name, vartype, defimm))
+        }
     }
 
     fun add(name: String, vartype : hw_type, defval : String) {
-        add(hw_structvar(name, vartype, defval))
+        if (FROZEN_FLAG) {
+            ERROR("Attempting to change dimension that was already used")
+        } else {
+            add(hw_structvar(name, vartype, defval))
+        }
     }
 
     fun add(name: String, VarType : DATA_TYPE, dimensions : hw_dim_static, defval : String) {
-        add(hw_structvar(name, VarType, dimensions, defval))
+        if (FROZEN_FLAG) {
+            ERROR("Attempting to change dimension that was already used")
+        } else {
+            add(hw_structvar(name, VarType, dimensions, defval))
+        }
     }
 
     fun add(name: String, VarType : DATA_TYPE, msb: Int, lsb: Int, defval : String) {
-        add(hw_structvar(name, VarType, msb, lsb, defval))
+        if (FROZEN_FLAG) {
+            ERROR("Attempting to change dimension that was already used")
+        } else {
+            add(hw_structvar(name, VarType, msb, lsb, defval))
+        }
     }
 
     fun add(name: String, VarType : DATA_TYPE, defval : String) {
-        add(hw_structvar(name, VarType, defval))
+        if (FROZEN_FLAG) {
+            ERROR("Attempting to change dimension that was already used")
+        } else {
+            add(hw_structvar(name, VarType, defval))
+        }
     }
 
     fun add(name: String, src_struct : hw_struct) {
-        add(hw_structvar(name, src_struct))
+        if (FROZEN_FLAG) {
+            ERROR("Attempting to change dimension that was already used")
+        } else {
+            add(hw_structvar(name, src_struct))
+        }
     }
 
     fun addu(name: String, dimensions : hw_dim_static, defval : String) {
-        add(hw_structvar(name, hw_type(DATA_TYPE.BV_UNSIGNED, dimensions), defval))
+        if (FROZEN_FLAG) {
+            ERROR("Attempting to change dimension that was already used")
+        } else {
+            add(hw_structvar(name, hw_type(DATA_TYPE.BV_UNSIGNED, dimensions), defval))
+        }
     }
 
     fun addu(name: String, msb: Int, lsb: Int, defval : String) {
-        add(hw_structvar(name, DATA_TYPE.BV_UNSIGNED, msb, lsb, defval))
+        if (FROZEN_FLAG) {
+            ERROR("Attempting to change dimension that was already used")
+        } else {
+            add(hw_structvar(name, DATA_TYPE.BV_UNSIGNED, msb, lsb, defval))
+        }
     }
 
     fun addu(name: String, defval : String) {
-        add(hw_structvar(name, DATA_TYPE.BV_UNSIGNED, defval))
+        if (FROZEN_FLAG) {
+            ERROR("Attempting to change dimension that was already used")
+        } else {
+            add(hw_structvar(name, DATA_TYPE.BV_UNSIGNED, defval))
+        }
     }
 
     fun adds(name: String, dimensions : hw_dim_static, defval : String) {
-        add(hw_structvar(name, DATA_TYPE.BV_SIGNED, dimensions, defval))
+        if (FROZEN_FLAG) {
+            ERROR("Attempting to change dimension that was already used")
+        } else {
+            add(hw_structvar(name, DATA_TYPE.BV_SIGNED, dimensions, defval))
+        }
     }
 
     fun adds(name: String, msb: Int, lsb: Int, defval : String) {
-        add(hw_structvar(name, DATA_TYPE.BV_SIGNED, msb, lsb, defval))
+        if (FROZEN_FLAG) {
+            ERROR("Attempting to change dimension that was already used")
+        } else {
+            add(hw_structvar(name, DATA_TYPE.BV_SIGNED, msb, lsb, defval))
+        }
     }
 
     fun adds(name: String, defval : String) {
-        add(hw_structvar(name, DATA_TYPE.BV_SIGNED, defval))
+        if (FROZEN_FLAG) {
+            ERROR("Attempting to change dimension that was already used")
+        } else {
+            add(hw_structvar(name, DATA_TYPE.BV_SIGNED, defval))
+        }
     }
 }

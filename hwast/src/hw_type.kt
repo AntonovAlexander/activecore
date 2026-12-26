@@ -18,6 +18,8 @@ enum class DATA_TYPE {
 
 // container for generic hardware types
 data class hw_type(var DataType : DATA_TYPE, var src_struct: hw_struct, var dimensions : hw_dim_static) {
+    private var FROZEN_FLAG = false
+
     constructor(VarType: DATA_TYPE, dimensions : hw_dim_static) : this(VarType, DUMMY_STRUCT, dimensions) {
         if (VarType == DATA_TYPE.STRUCTURED) ERROR("hw_type incorrect!")
     }
@@ -35,5 +37,17 @@ data class hw_type(var DataType : DATA_TYPE, var src_struct: hw_struct, var dime
         if (DataType == DATA_TYPE.STRUCTURED) println("Vartype: structured, src_struct: " + src_struct.name)
         else println("Vartype: unstructured")
         dimensions.Print()
+    }
+
+    fun getFrozen() : Boolean {
+        return FROZEN_FLAG
+    }
+
+    fun freeze() {
+        FROZEN_FLAG = true
+        dimensions.freeze()
+        if (DataType == DATA_TYPE.STRUCTURED) {
+            src_struct.freeze()
+        }
     }
 }

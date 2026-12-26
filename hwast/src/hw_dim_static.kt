@@ -10,6 +10,8 @@ package hwast
 
 class hw_dim_static() : ArrayList<hw_dim_range_static>() {
 
+    private var FROZEN_FLAG = false
+
     constructor(imm_value : String) : this() {
         // TODO: compute width according to value
         val new_range = hw_dim_range_static(31, 0)
@@ -26,8 +28,20 @@ class hw_dim_static() : ArrayList<hw_dim_range_static>() {
         add(new_range)
     }
 
+    fun getFrozen() : Boolean {
+        return FROZEN_FLAG
+    }
+
+    fun freeze() {
+        FROZEN_FLAG = true
+    }
+
     fun add(msb: Int, lsb: Int) {
-        add(hw_dim_range_static(msb, lsb))
+        if (FROZEN_FLAG) {
+            ERROR("Attempting to change dimension that was already used")
+        } else {
+            add(hw_dim_range_static(msb, lsb))
+        }
     }
 
     fun GetPower(): Int {

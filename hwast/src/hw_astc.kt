@@ -119,6 +119,13 @@ open class hw_astc() : ArrayList<hw_exec>() {
         DistributeVars(new_expr)
         last().expressions.add(last().cursor, new_expr)
         last().cursor++
+
+        for (dst in new_expr.dsts) {
+            dst.vartype.freeze()
+        }
+        for (param in new_expr.params) {
+            param.vartype.freeze()
+        }
     }
 
     protected fun AddExpr_op_gen(opcode: hw_opcode, dst: hw_var, srcs: ArrayList<hw_param>) {
