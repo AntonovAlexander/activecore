@@ -18,8 +18,4 @@ class hw_dim_range_static (val msb: Int, val lsb: Int) {
     fun CheckEqual(dim : hw_dim_range_static): Boolean {
         return ((msb == dim.msb) && (lsb == dim.lsb))
     }
-
-    fun run() {
-        println("Hello World!")
-    }
 }

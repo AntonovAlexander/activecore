@@ -25,8 +25,6 @@ open class hw_structvar(var name: String, vartype : hw_type, var defimm : hw_imm
     constructor(name: String, src_struct : hw_struct, dimensions : hw_dim_static) : this(name, hw_type(src_struct, dimensions), hw_imm(0))
     constructor(name: String, src_struct : hw_struct) : this(name, hw_type(src_struct), "0")
 
-    var defval = defimm.imm_value           // TODO: remove
-
     fun DisplayType() {
         print("#### Variable: " + name + " ####\n")
         vartype.Print()
